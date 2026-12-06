@@ -1,19 +1,24 @@
-#include <vector>
+#include <iostream>
 
 using namespace std;
 
+void swap_values(int* ptr1, int* ptr2) {
+    const int temp {*ptr1};
+
+    *ptr1 = *ptr2;
+    *ptr2 = temp;
+}
+
 int main() {
-    const vector<int> vec {2, 4, 6, 8};
-    int result {0};
-    const int vecSize = static_cast<int>(vec.size());
+    int a {5};
+    int b {10};
 
-    if (vecSize == 0 || vecSize == 1) return 0;
+    int* ptrA = &a;
+    int* ptrB = &b;
 
-    for (int i {0}; i < vecSize; i++) {
-        for (int j {i + 1}; j < vecSize; j++) {
-            result += vec.at(i) * vec.at(j);
-        }
-    }
+    swap_values(ptrA, ptrB);
 
-    return result;
+    cout << "a: " << a << ",  b: " << b << endl;
+
+    return 0;
 }
