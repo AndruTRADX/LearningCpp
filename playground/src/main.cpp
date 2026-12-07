@@ -1,24 +1,26 @@
 #include <iostream>
+#include <string>
 
-using namespace std;
+std::string reverse_string(const std::string &str) {
+    std::string reversed;
 
-void swap_values(int* ptr1, int* ptr2) {
-    const int temp {*ptr1};
+    reversed = str; // Here we DO NOT MUTE the original string
+    char* start = &reversed[0];
+    char* end = &reversed[reversed.length() - 1];
 
-    *ptr1 = *ptr2;
-    *ptr2 = temp;
+    while (start < end) {
+        char temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+
+    return reversed;
 }
 
 int main() {
-    int a {5};
-    int b {10};
-
-    int* ptrA = &a;
-    int* ptrB = &b;
-
-    swap_values(ptrA, ptrB);
-
-    cout << "a: " << a << ",  b: " << b << endl;
-
+    std::string name{"Hola buenas tardes"};
+    std::cout << reverse_string(name) << std::endl;
     return 0;
 }
